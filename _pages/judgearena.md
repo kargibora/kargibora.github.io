@@ -3,8 +3,8 @@ layout: page
 permalink: /judgearena/
 title: JudgeArena reports
 description: Multilingual model evaluations with saved judgments and full-text examples.
-nav: true
-nav_order: 5
+nav: false
+sitemap: false
 ---
 
 Results from [JudgeArena](https://github.com/OpenEuroLLM/JudgeArena), using Gemma 4 31B IT as judge. Each report compares models on the same saved prompts and reference answers. The readers include full completions, judge responses and missing-judgment counts.
