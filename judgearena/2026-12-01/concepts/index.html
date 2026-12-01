@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Models · Win rates by concept</title>
+    <link rel="stylesheet" href="../../report.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">PrefScope × JudgeArena</div>
+      <div class="downloads">
+        <a href="../../">Reports</a><a href="../fluency/">Fluency</a
+        ><a
+          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/93ce8c1b3e8df6c038f073ba819c5b81ff83bfd9/2026-12-01/concepts/concept-winrates.csv?download=true"
+          download
+          >Download win rates</a
+        ><a
+          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/93ce8c1b3e8df6c038f073ba819c5b81ff83bfd9/2026-12-01/concepts/data.json?download=true"
+          download
+          >Report data</a
+        >
+      </div>
+    </header>
+    <main>
+      <div class="page-heading">
+        <div>
+          <h1>Models by prompt concept</h1>
+          <p id="status"></p>
+        </div>
+      </div>
+      <div class="context">
+        <label class="select-field" for="lang"
+          >Language<select id="lang">
+            <option value="en">English</option>
+            <option value="de">German</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="pl">Polish</option>
+          </select></label
+        ><label class="select-field" for="model">Inspect model<select id="model"></select></label
+        ><label class="select-field" for="minimum"
+          >Minimum valid prompts<select id="minimum">
+            <option>30</option>
+            <option>50</option>
+            <option>100</option>
+          </select></label
+        >
+        <p class="context-note">Gemma 4 31B IT · same saved reference panel</p>
+      </div>
+      <details class="report-method" open>
+        <summary>New DPO checkpoints · evaluations pending</summary>
+        <p>These are separate checkpoints from the SFT results below. No DPO scores are available yet.</p>
+        <div class="table-wrap">
+          <table class="rate-table">
+            <thead>
+              <tr>
+                <th>DPO checkpoint</th>
+                <th>SFT parent</th>
+                <th>Status</th>
+                <th>Pinned revision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://huggingface.co/openeurollm/prelude-dpo-ablation-all-data">All data</a></td>
+                <td><a href="https://huggingface.co/openeurollm/prelude-sft-ablation-all-data">all-data</a></td>
+                <td>Evaluation pending</td>
+                <td><code>0c7ced60</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-think">Minus Dolci think</a></td>
+                <td><a href="https://huggingface.co/openeurollm/prelude-sft-ablation-minus-dolci-think">minus-dolci-think</a></td>
+                <td>Evaluation pending</td>
+                <td><code>2163147b</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-instruct">Minus Dolci instruct</a></td>
+                <td><a href="https://huggingface.co/openeurollm/prelude-sft-ablation-minus-dolci-instruct">minus-dolci-instruct</a></td>
+                <td>Evaluation pending</td>
+                <td><code>b5ec6c2d</code></td>
+              </tr>
+              <tr>
+                <td>
+                  <a href="https://huggingface.co/openeurollm/prelude-dpo-ablation-minus-dolci-instruct-antidegen"
+                    >Minus Dolci instruct + anti-degeneration</a
+                  >
+                </td>
+                <td><a href="https://huggingface.co/openeurollm/prelude-sft-ablation-minus-dolci-instruct">minus-dolci-instruct</a></td>
+                <td>Evaluation pending</td>
+                <td><code>a1f82e13</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-id">Results snapshot: 1 December 2026. DPO results are not included.</p>
+      </details>
+      <section class="workspace">
+        <div class="columns">
+          <section class="analysis" aria-label="Concept analysis">
+            <h2>Prompt concepts</h2>
+            <p class="subcopy">Weakest first, relative to this model’s overall win rate.</p>
+            <button id="overall" class="concept-row">All prompts</button
+            ><label class="search-label" for="search">Find a concept<input id="search" type="search" placeholder="Name or #ID" /></label>
+            <p class="table-label" id="count"></p>
+            <div id="concepts" class="concept-list"></div>
+          </section>
+          <section class="evidence" id="evidence" aria-label="Matching example reader">
+            <h2 id="title"></h2>
+            <p id="support"></p>
+            <div class="table-wrap">
+              <table class="rate-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Win rate</th>
+                    <th>95% interval</th>
+                    <th>Gap (pp)</th>
+                    <th>Prompts</th>
+                    <th>Missing<br />judgments</th>
+                  </tr>
+                </thead>
+                <tbody id="rates"></tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Win rate = (wins + ½ ties) / valid judgments against reference opponents. Gap is relative to each model’s overall result in this
+              language.
+            </p>
+            <div class="evidence-top">
+              <h3>Matching examples</h3>
+              <div class="pager">
+                <button id="prev" aria-label="Previous example">←</button><span id="position" aria-live="polite"></span
+                ><button id="next" aria-label="Next example">→</button>
+              </div>
+            </div>
+            <div class="evidence-intro">
+              <p id="reader-context"></p>
+              <select class="outcome-filter" id="outcome-filter" aria-label="Filter example outcomes">
+                <option value="all">All outcomes</option>
+                <option value="win">Includes a model win</option>
+                <option value="loss">Includes a model loss</option>
+                <option value="tie">Includes a tie</option>
+                <option value="missing">Missing judgment</option>
+              </select>
+            </div>
+            <div id="reader"></div>
+          </section>
+        </div>
+      </section>
+      <details class="report-method">
+        <summary>Data and method</summary>
+        <p>
+          The same 400 prompts and reference answers per language are used for every model. Both answer orders count. Missing judgments are excluded
+          and reported. Intervals use 200 session-group bootstrap draws, keeping answer orders together.
+        </p>
+        <p>
+          Concepts use published nonzero PrefScope activations and can overlap. Names are proposed descriptions. Slices require at least 30 prompts
+          with a valid judgment. Reference opponents vary between concept slices; gaps describe these saved comparisons.
+        </p>
+        <p id="pending"></p>
+        <p id="provenance"></p>
+      </details>
+    </main>
+
+    <script type="module">
+      const DATA_BASE =
+        "https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/93ce8c1b3e8df6c038f073ba819c5b81ff83bfd9/2026-12-01/concepts";
+      const $ = (id) => document.getElementById(id);
+      async function readData(file) {
+        const response = await fetch(`${DATA_BASE}/${file}`);
+        if (!response.ok) throw new Error(`Report data unavailable (${response.status}).`);
+        return response.json();
+      }
+      async function startReport() {
+        const D = await readData("summary.json");
+        let selected = -1,
+          index = 0,
+          textKey = "",
+          request = 0;
+        let fullPrompts = {},
+          fullAnswers = {};
+        function loadText(key) {
+          return readData(`texts/${key}.json`);
+        }
+        const fmt = (value) => (value == null ? "—" : Number(value).toFixed(1));
+        const signed = (value) => (value == null ? "—" : (value > 0 ? "+" : "") + fmt(value));
+        const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        function outcomeColor(value) {
+          const midpoint = [102, 107, 102],
+            endpoint = value < 0.5 ? [174, 53, 59] : [36, 104, 75];
+          const intensity = Math.sqrt(Math.abs(value - 0.5) * 2);
+          return `rgb(${midpoint.map((channel, i) => Math.round(channel + (endpoint[i] - channel) * intensity)).join(",")})`;
+        }
+        D.models.forEach((model) => {
+          const option = document.createElement("option");
+          option.textContent = model;
+          option.value = model;
+          $("model").append(option);
+        });
+        $("model").value = D.models.includes("Prelude SFT v2") ? "Prelude SFT v2" : D.models[0];
+        $("status").textContent = `${D.models.length} completed models · 2,000 prompts · ${new Date(D.created).toLocaleString("en-GB")}`;
+        $("pending").textContent = D.pending.length ? `Awaiting full judgments: ${D.pending.join(", ")}.` : "All selected models are complete.";
+        $("provenance").textContent = `Mapping: ${D.coverage}. ${D.lookup.source_model} @ ${D.lookup.source_model_revision}.`;
+        function conceptButton(r) {
+          const button = document.createElement("button");
+          button.className = "concept-row outcome-row";
+          button.setAttribute("aria-pressed", String(r.concept === selected));
+          button.style.setProperty("--outcome-color", outcomeColor(r.winrate / 100));
+          button.innerHTML = `<span class="row-top"><span>${esc(r.label)}</span><strong class="row-number">${fmt(r.winrate)}%</strong></span><span class="row-bottom"><span class="track"><i style="width:${r.winrate}%"></i></span><span class="support">${r.valid_prompts} prompts</span></span><span class="gap">${signed(r.gap)} pp versus overall</span>`;
+          button.onclick = () => {
+            selected = r.concept;
+            index = 0;
+            render();
+          };
+          return button;
+        }
+        function render() {
+          const lang = $("lang").value,
+            model = $("model").value,
+            minimum = Number($("minimum").value),
+            search = $("search").value.toLowerCase();
+          const pool = D.records.filter((r) => r.lang === lang);
+          const choices = pool
+            .filter(
+              (r) =>
+                r.model === model &&
+                r.concept >= 0 &&
+                r.valid_prompts >= minimum &&
+                (search.startsWith("#") ? String(r.concept) === search.slice(1) : r.label.toLowerCase().includes(search))
+            )
+            .sort((a, b) => a.gap - b.gap);
+          if (selected !== -1 && !choices.some((r) => r.concept === selected)) selected = choices[0]?.concept ?? -1;
+          const row = pool.find((r) => r.model === model && r.concept === selected);
+          const overall = pool.find((r) => r.model === model && r.concept === -1);
+          $("overall").setAttribute("aria-pressed", String(selected === -1));
+          $("overall").innerHTML =
+            `<span class="row-top"><span>All prompts</span><strong class="row-number">${fmt(overall.winrate)}%</strong></span><span class="support">${overall.valid_prompts}/${overall.n} valid prompts</span>`;
+          $("count").textContent = `${choices.length} supported concepts`;
+          $("concepts").replaceChildren(...choices.map(conceptButton));
+          $("title").textContent = row.label;
+          $("support").textContent =
+            `${row.valid_prompts}/${row.n} prompts with valid judgments` + (selected >= 0 ? ` · #${row.concept} · ${row.status} name` : "");
+          $("rates").innerHTML = pool
+            .filter((r) => r.concept === selected)
+            .sort((a, b) => b.winrate - a.winrate)
+            .map(
+              (r) =>
+                `<tr class="${r.model === model ? "selected" : ""}"><td>${esc(r.model)}</td><td>${fmt(r.winrate)}%</td><td>${fmt(r.ci_low)}–${fmt(r.ci_high)}%</td><td>${signed(r.gap)}</td><td>${r.valid_prompts}/${r.n}</td><td>${r.num_missing}/${r.num_battles}</td></tr>`
+            )
+            .join("");
+          renderReader();
+        }
+        function matchingExamples() {
+          const lang = $("lang").value,
+            model = $("model").value,
+            filter = $("outcome-filter").value;
+          return Object.entries(D.prompts).filter(([id, p]) => {
+            if (p.lang !== lang || (selected >= 0 && !p.features.includes(selected))) return false;
+            const judgments = fullAnswers[id].judgments;
+            return (
+              filter === "all" ||
+              judgments.some((j) =>
+                filter === "missing"
+                  ? j.pref == null
+                  : j.pref != null && (filter === "win" ? j.pref < 0.5 : filter === "loss" ? j.pref > 0.5 : j.pref === 0.5)
+              )
+            );
+          });
+        }
+        async function renderReader() {
+          const model = $("model").value,
+            lang = $("lang").value;
+          const key = `${D.models.indexOf(model)}-${lang}`,
+            token = ++request;
+          if (textKey !== key) {
+            $("reader").textContent = "Loading complete text…";
+            $("prev").disabled = $("next").disabled = true;
+            try {
+              const [prompts, answers] = await Promise.all([loadText(`prompts-${lang}`), loadText(`answers-${key}`)]);
+              if (token !== request) return;
+              fullPrompts = prompts;
+              fullAnswers = answers;
+              textKey = key;
+            } catch (error) {
+              if (token === request) $("reader").textContent = error.message;
+              return;
+            }
+          }
+          const items = matchingExamples();
+          index = Math.max(0, Math.min(index, items.length - 1));
+          $("position").textContent = items.length ? `${index + 1} of ${items.length}` : "0 of 0";
+          $("prev").disabled = index === 0;
+          $("next").disabled = index >= items.length - 1;
+          $("reader-context").textContent = `${model} · complete saved text`;
+          if (!items.length) {
+            $("reader").innerHTML = '<div class="empty"><p>No matching examples. Try another outcome filter.</p></div>';
+            return;
+          }
+          const id = items[index][0],
+            p = fullPrompts[id],
+            answer = fullAnswers[id];
+          const judgmentLabel = (j) => (j.pref == null ? "Missing" : j.pref < 0.5 ? "Model wins" : j.pref > 0.5 ? "Reference wins" : "Tie");
+          const outcomes = answer.judgments.map((j) => `${j.order}: ${judgmentLabel(j)}`).join(" · ");
+          $("reader").innerHTML =
+            `<article class="example"><p class="source-id">${esc(id)} · ${esc(outcomes)}</p><div class="prompt-box"><div class="text-label">Prompt</div><p class="prompt-text">${esc(p.prompt)}</p></div><div class="answer-pair"><section class="answer"><div class="answer-label">${esc(model)}</div><p class="answer-text" id="candidate-answer">${esc(answer.answer)}</p></section><section class="answer"><div class="answer-label">${esc(p.opponent)}</div><p class="answer-text" id="reference-answer">${esc(p.reference)}</p></section></div>${answer.judgments.map((j) => `<details><summary>${esc(j.order)} order · ${judgmentLabel(j)} · full judge explanation</summary><div class="judge-text">${esc(j.text ?? "No saved judge response.")}</div></details>`).join("")}</article>`;
+        }
+        $("overall").onclick = () => {
+          selected = -1;
+          index = 0;
+          render();
+        };
+        ["lang", "model", "minimum"].forEach(
+          (id) =>
+            ($(id).onchange = () => {
+              index = 0;
+              render();
+            })
+        );
+        $("search").oninput = () => {
+          index = 0;
+          render();
+        };
+        $("outcome-filter").onchange = () => {
+          index = 0;
+          renderReader();
+        };
+        $("prev").onclick = () => {
+          index--;
+          renderReader();
+        };
+        $("next").onclick = () => {
+          index++;
+          renderReader();
+        };
+        render();
+      }
+      document.querySelectorAll("input, select, button").forEach((element) => (element.disabled = true));
+      $("status").textContent = "Loading report data…";
+      startReport()
+        .then(() => {
+          document.querySelectorAll("input, select, button").forEach((element) => (element.disabled = false));
+          document.getElementById("prev").disabled = true;
+        })
+        .catch((error) => {
+          $("status").textContent = `${error.message} Please try again later or open the report data link.`;
+        });
+    </script>
+  </body>
+</html>
