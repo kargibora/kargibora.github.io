@@ -17,11 +17,11 @@ sitemap: false
       <div class="downloads">
         <a href="../../">Reports</a><a href="../fluency/">Fluency</a
         ><a
-          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/93ce8c1b3e8df6c038f073ba819c5b81ff83bfd9/2026-12-01/concepts/concept-winrates.csv?download=true"
+          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/9065c728998e81c0031d263c1e2463c20cfea055/2026-12-01/concepts/concept-winrates.csv?download=true"
           download
           >Download win rates</a
         ><a
-          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/93ce8c1b3e8df6c038f073ba819c5b81ff83bfd9/2026-12-01/concepts/data.json?download=true"
+          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/9065c728998e81c0031d263c1e2463c20cfea055/2026-12-01/concepts/data.json?download=true"
           download
           >Report data</a
         >
@@ -104,7 +104,7 @@ sitemap: false
         <div class="columns">
           <section class="analysis" aria-label="Concept analysis">
             <h2>Prompt concepts</h2>
-            <p class="subcopy">Weakest first, relative to this model’s overall win rate.</p>
+            <p class="subcopy">Strong matches only: top 25% of positive activations per concept. Weakest win-rate gaps first.</p>
             <button id="overall" class="concept-row">All prompts</button
             ><label class="search-label" for="search">Find a concept<input id="search" type="search" placeholder="Name or #ID" /></label>
             <p class="table-label" id="count"></p>
@@ -160,8 +160,9 @@ sitemap: false
           and reported. Intervals use 200 session-group bootstrap draws, keeping answer orders together.
         </p>
         <p>
-          Concepts use published nonzero PrefScope activations and can overlap. Names are proposed descriptions. Slices require at least 30 prompts
-          with a valid judgment. Reference opponents vary between concept slices; gaps describe these saved comparisons.
+          Strong matches use activations at or above each concept’s 75th percentile among positive activations across LMArena-140k. The same filter
+          applies to win rates and examples, which are ordered strongest first. Concepts can overlap, and names are proposed descriptions. Slices
+          require at least 30 prompts with a valid judgment. Reference opponents vary between concept slices; gaps describe these saved comparisons.
         </p>
         <p id="pending"></p>
         <p id="provenance"></p>
@@ -170,7 +171,7 @@ sitemap: false
 
     <script type="module">
       const DATA_BASE =
-        "https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/93ce8c1b3e8df6c038f073ba819c5b81ff83bfd9/2026-12-01/concepts";
+        "https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/9065c728998e81c0031d263c1e2463c20cfea055/2026-12-01/concepts";
       const $ = (id) => document.getElementById(id);
       async function readData(file) {
         const response = await fetch(`${DATA_BASE}/${file}`);
@@ -260,18 +261,20 @@ sitemap: false
           const lang = $("lang").value,
             model = $("model").value,
             filter = $("outcome-filter").value;
-          return Object.entries(D.prompts).filter(([id, p]) => {
-            if (p.lang !== lang || (selected >= 0 && !p.features.includes(selected))) return false;
-            const judgments = fullAnswers[id].judgments;
-            return (
-              filter === "all" ||
-              judgments.some((j) =>
-                filter === "missing"
-                  ? j.pref == null
-                  : j.pref != null && (filter === "win" ? j.pref < 0.5 : filter === "loss" ? j.pref > 0.5 : j.pref === 0.5)
-              )
-            );
-          });
+          return Object.entries(D.prompts)
+            .filter(([id, p]) => {
+              if (p.lang !== lang || (selected >= 0 && !p.features.includes(selected))) return false;
+              const judgments = fullAnswers[id].judgments;
+              return (
+                filter === "all" ||
+                judgments.some((j) =>
+                  filter === "missing"
+                    ? j.pref == null
+                    : j.pref != null && (filter === "win" ? j.pref < 0.5 : filter === "loss" ? j.pref > 0.5 : j.pref === 0.5)
+                )
+              );
+            })
+            .sort((a, b) => (selected < 0 ? 0 : b[1].activations[selected] - a[1].activations[selected]));
         }
         async function renderReader() {
           const model = $("model").value,
@@ -307,8 +310,12 @@ sitemap: false
             answer = fullAnswers[id];
           const judgmentLabel = (j) => (j.pref == null ? "Missing" : j.pref < 0.5 ? "Model wins" : j.pref > 0.5 ? "Reference wins" : "Tie");
           const outcomes = answer.judgments.map((j) => `${j.order}: ${judgmentLabel(j)}`).join(" · ");
+          const activation =
+            selected < 0
+              ? ""
+              : ` · activation ${Number(p.activations[selected]).toFixed(4)} · cutoff ${Number(D.concept_selection.thresholds[selected]).toFixed(4)}`;
           $("reader").innerHTML =
-            `<article class="example"><p class="source-id">${esc(id)} · ${esc(outcomes)}</p><div class="prompt-box"><div class="text-label">Prompt</div><p class="prompt-text">${esc(p.prompt)}</p></div><div class="answer-pair"><section class="answer"><div class="answer-label">${esc(model)}</div><p class="answer-text" id="candidate-answer">${esc(answer.answer)}</p></section><section class="answer"><div class="answer-label">${esc(p.opponent)}</div><p class="answer-text" id="reference-answer">${esc(p.reference)}</p></section></div>${answer.judgments.map((j) => `<details><summary>${esc(j.order)} order · ${judgmentLabel(j)} · full judge explanation</summary><div class="judge-text">${esc(j.text ?? "No saved judge response.")}</div></details>`).join("")}</article>`;
+            `<article class="example"><p class="source-id">${esc(id)}${esc(activation)} · ${esc(outcomes)}</p><div class="prompt-box"><div class="text-label">Prompt</div><p class="prompt-text">${esc(p.prompt)}</p></div><div class="answer-pair"><section class="answer"><div class="answer-label">${esc(model)}</div><p class="answer-text" id="candidate-answer">${esc(answer.answer)}</p></section><section class="answer"><div class="answer-label">${esc(p.opponent)}</div><p class="answer-text" id="reference-answer">${esc(p.reference)}</p></section></div>${answer.judgments.map((j) => `<details><summary>${esc(j.order)} order · ${judgmentLabel(j)} · full judge explanation</summary><div class="judge-text">${esc(j.text ?? "No saved judge response.")}</div></details>`).join("")}</article>`;
         }
         $("overall").onclick = () => {
           selected = -1;
