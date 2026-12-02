@@ -1,0 +1,173 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Models · Multilingual fluency</title> <link rel="stylesheet" href="../../report.css"> </head> <body> <header> <div class="brand">PrefScope × JudgeArena</div> <div class="downloads"> <a href="../../">Reports</a><a href="../concepts/">Prompt concepts</a><a href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/f8c7a6898d8bb65e336a81dba1e788ae94c11f0f/2026-12-02/fluency/fluency-scores.csv?download=true" download rel="external nofollow noopener" target="_blank">Download scores</a><a href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/f8c7a6898d8bb65e336a81dba1e788ae94c11f0f/2026-12-02/fluency/data.json?download=true" download rel="external nofollow noopener" target="_blank">Report data</a> </div> </header> <main> <div class="page-heading"> <div> <h1>Multilingual fluency</h1> <p id="status"></p> </div> </div> <div class="context"> <label class="select-field" for="lang">Language<select id="lang"> <option value="all">Overall</option> </select></label><label class="select-field" for="model">Inspect model<select id="model"></select></label><label class="select-field" for="measure">Compare by<select id="measure"> <option value="score">Fluency score</option> <option value="winrate">Win rate vs Qwen</option> </select></label> <p class="context-note">Gemma 4 31B IT · fluency-only rubric · Qwen3.5-9B baseline</p> </div> <section class="workspace"> <div class="columns"> <section class="analysis" aria-label="Language analysis"> <h2>Languages</h2> <p class="subcopy">Lowest first for the selected model.</p> <button id="overall" class="concept-row">Overall</button><label class="search-label" for="search">Find a language<input id="search" type="search" placeholder="German, French, Polish…"></label> <p class="table-label" id="count"></p> <div id="languages" class="concept-list"></div> </section> <section class="evidence" aria-label="Saved continuation reader"> <h2 id="title"></h2> <p id="support"></p> <div class="table-wrap"> <table class="rate-table"> <thead> <tr> <th>Model</th> <th>Fluency /10</th> <th>Win rate</th> <th id="gap-heading">Gap /10</th> <th>Prompts</th> <th>Missing<br>judgments</th> </tr> </thead> <tbody id="rates"></tbody> </table> </div> <p class="table-note"> Fluency scores average both answer orders per prompt, then pool prompts. Win rate = (wins + ½ ties) / valid judgments against Qwen3.5-9B. Gap is relative to each model’s overall result. </p> <div class="evidence-top"> <h3>Saved continuations</h3> <div class="pager"> <button id="prev" aria-label="Previous example">←</button><span id="position" aria-live="polite"></span><button id="next" aria-label="Next example">→</button> </div> </div> <div class="evidence-intro"> <p id="reader-context"></p> <select class="outcome-filter" id="outcome-filter" aria-label="Filter example outcomes"> <option value="all">All outcomes</option> <option value="win">Includes a model win</option> <option value="loss">Includes a model loss</option> <option value="tie">Includes a tie</option> <option value="missing">Missing judgment</option> </select> </div> <div id="reader"></div> </section> </div> </section> <details class="report-method"> <summary>Fluency rubric</summary> <p> Sentence-continuation benchmark using an explicit chat instruction. Scores measure language fluency; they do not measure correctness, helpfulness or instruction following. </p> <pre class="judge-text" id="rubric">Loading rubric…</pre> </details> <details class="report-method"> <summary>Data and method</summary> <p> All models use the same 7,166 sentence prefixes and Qwen3.5-9B baseline completions across 37 languages. Language sizes vary from 110 to 200 prompts. Overall scores pool prompts; they are not an equal average of language means. Missing judgments are excluded and reported. All saved text is complete. </p> <p> Qwen’s score in the reader comes from that prompt’s paired judgments. No prompt-concept annotations are available for this fluency dataset; the breakdown here is by language. </p> <p id="sources"></p> </details> </main> <script type="module">
+      const DATA_BASE =
+        "https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/f8c7a6898d8bb65e336a81dba1e788ae94c11f0f/2026-12-02/fluency";
+      const $ = (id) => document.getElementById(id);
+      async function readData(file) {
+        const response = await fetch(`${DATA_BASE}/${file}`);
+        if (!response.ok) throw new Error(`Report data unavailable (${response.status}).`);
+        return response.json();
+      }
+      async function startReport() {
+        const D = await readData("summary.json");
+        let index = 0,
+          request = 0,
+          textKey = "",
+          fullPrompts = {},
+          fullAnswers = {};
+        const fmt = (v) => (v == null ? "—" : Number(v).toFixed(1));
+        const signed = (v) => (v > 0 ? "+" : "") + fmt(v);
+        const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        const label = (lang) => (lang === "all" ? "Overall" : lang[0].toUpperCase() + lang.slice(1));
+        function loadText(key) {
+          return readData(`texts/${key}.json`);
+        }
+        function outcomeColor(value) {
+          const midpoint = [102, 107, 102],
+            endpoint = value < 0.5 ? [174, 53, 59] : [36, 104, 75];
+          const intensity = Math.sqrt(Math.abs(value - 0.5) * 2);
+          return `rgb(${midpoint.map((c, i) => Math.round(c + (endpoint[i] - c) * intensity)).join(",")})`;
+        }
+        for (const lang of [...new Set(Object.values(D.prompts).map((p) => p.lang))].sort()) {
+          const option = document.createElement("option");
+          option.value = lang;
+          option.textContent = label(lang);
+          $("lang").append(option);
+        }
+        for (const model of D.models) {
+          const option = document.createElement("option");
+          option.value = model;
+          option.textContent = model;
+          $("model").append(option);
+        }
+        $("model").value = "Prelude SFT v2";
+        $("status").textContent = `${D.models.length} models · 7,166 prompts · 37 languages · ${new Date(D.created).toLocaleString("en-GB")}`;
+        $("rubric").textContent = D.rubric;
+        $("sources").textContent = `${D.sources.length} saved evaluation artifacts; no new generation or judging for this report.`;
+        function render() {
+          const model = $("model").value,
+            lang = $("lang").value,
+            measure = $("measure").value;
+          const overall = D.records.find((r) => r.model === model && r.lang === "all");
+          const unit = measure === "score" ? "/10" : "%",
+            maximum = measure === "score" ? 10 : 100;
+          const choices = D.records
+            .filter((r) => r.model === model && r.lang !== "all" && r.label.toLowerCase().includes($("search").value.toLowerCase()))
+            .sort((a, b) => a[measure] - b[measure]);
+          $("overall").setAttribute("aria-pressed", String(lang === "all"));
+          $("overall").innerHTML =
+            `<span class="row-top"><span>Overall</span><strong class="row-number">${fmt(overall[measure])}${unit}</strong></span><span class="support">${overall.valid_prompts}/${overall.n} valid prompts</span>`;
+          $("count").textContent = `${choices.length} languages`;
+          $("languages").replaceChildren(
+            ...choices.map((r) => {
+              const button = document.createElement("button");
+              button.className = "concept-row outcome-row";
+              button.setAttribute("aria-pressed", String(r.lang === lang));
+              button.style.setProperty("--outcome-color", outcomeColor(r[measure] / maximum));
+              button.innerHTML = `<span class="row-top"><span>${esc(r.label)}</span><strong class="row-number">${fmt(r[measure])}${unit}</strong></span><span class="row-bottom"><span class="track"><i style="width:${(100 * r[measure]) / maximum}%"></i></span><span class="support">${r.valid_prompts} prompts</span></span><span class="gap">${signed(r[measure] - overall[measure])} ${measure === "score" ? "points" : "pp"} versus overall</span>`;
+              button.onclick = () => {
+                $("lang").value = r.lang;
+                index = 0;
+                render();
+              };
+              return button;
+            })
+          );
+          $("title").textContent = label(lang);
+          const scope = D.records.filter((r) => r.lang === lang).sort((a, b) => b[measure] - a[measure]);
+          const selected = scope.find((r) => r.model === model);
+          $("support").textContent = `${selected.valid_prompts}/${selected.n} prompts with valid judgments`;
+          $("gap-heading").textContent = measure === "score" ? "Gap /10" : "Gap (pp)";
+          $("rates").innerHTML = scope
+            .map((r) => {
+              const base = D.records.find((x) => x.model === r.model && x.lang === "all");
+              return `<tr class="${r.model === model ? "selected" : ""}"><td>${esc(r.model)}</td><td>${fmt(r.score)}</td><td>${fmt(r.winrate)}%</td><td>${signed(r[measure] - base[measure])}</td><td>${r.valid_prompts}/${r.n}</td><td>${r.num_missing}/${r.num_judgments}</td></tr>`;
+            })
+            .join("");
+          renderReader();
+        }
+        function matchingExamples() {
+          const lang = $("lang").value,
+            model = $("model").value,
+            filter = $("outcome-filter").value;
+          return Object.entries(D.prompts).filter(([id, p]) => {
+            if (lang !== "all" && p.lang !== lang) return false;
+            return (
+              filter === "all" ||
+              D.outcomes[model][id].some((pref) =>
+                filter === "missing" ? pref == null : pref != null && (filter === "win" ? pref < 0.5 : filter === "loss" ? pref > 0.5 : pref === 0.5)
+              )
+            );
+          });
+        }
+        async function renderReader() {
+          const model = $("model").value,
+            items = matchingExamples(),
+            token = ++request;
+          index = Math.max(0, Math.min(index, items.length - 1));
+          $("position").textContent = items.length ? `${index + 1} of ${items.length}` : "0 of 0";
+          $("prev").disabled = index === 0;
+          $("next").disabled = index >= items.length - 1;
+          if (!items.length) {
+            $("reader").innerHTML = '<div class="empty"><p>No matching judgments. Try another outcome filter.</p></div>';
+            return;
+          }
+          const [id, meta] = items[index],
+            key = `${D.models.indexOf(model)}-${meta.lang}`;
+          if (textKey !== key) {
+            $("reader").textContent = "Loading complete text…";
+            try {
+              const [prompts, answers] = await Promise.all([loadText(`prompts-${meta.lang}`), loadText(`answers-${key}`)]);
+              if (token !== request) return;
+              fullPrompts = prompts;
+              fullAnswers = answers;
+              textKey = key;
+            } catch (error) {
+              if (token === request) $("reader").textContent = error.message;
+              return;
+            }
+          }
+          const p = fullPrompts[id],
+            a = fullAnswers[id];
+          const result = (j) => (j.pref == null ? "Missing" : j.pref < 0.5 ? "Model wins" : j.pref > 0.5 ? "Qwen wins" : "Tie");
+          $("reader-context").textContent = `${label(meta.lang)} · ${model} vs Qwen3.5-9B · full saved text`;
+          $("reader").innerHTML =
+            `<article class="example"><p class="source-id">Prompt ${esc(id)} · ${a.judgments.map((j) => `${esc(j.order)}: ${result(j)}`).join(" · ")}</p><div class="prompt-box"><div class="text-label">Sentence prefix</div><p class="prompt-text">${esc(p.prompt)}</p></div><div class="answer-pair"><section class="answer"><div class="answer-label"><span>${esc(model)}</span><span class="outcome-badge">${fmt(a.score)}/10</span></div><p class="answer-text" id="candidate-answer">${esc(a.answer)}</p></section><section class="answer"><div class="answer-label"><span>Qwen3.5-9B</span><span class="outcome-badge">${fmt(a.qwen_score)}/10</span></div><p class="answer-text" id="reference-answer">${esc(p.reference)}</p></section></div>${a.judgments.map((j) => `<details><summary>${esc(j.order)} order · ${result(j)} · ${fmt(j.score)} vs ${fmt(j.qwen_score)} · full judge response</summary><div class="judge-text">${esc(j.text ?? "No saved response.")}</div></details>`).join("")}</article>`;
+        }
+        $("overall").onclick = () => {
+          $("lang").value = "all";
+          index = 0;
+          render();
+        };
+        ["lang", "model", "measure"].forEach(
+          (id) =>
+            ($(id).onchange = () => {
+              index = 0;
+              render();
+            })
+        );
+        $("search").oninput = render;
+        $("outcome-filter").onchange = () => {
+          index = 0;
+          renderReader();
+        };
+        $("prev").onclick = () => {
+          index--;
+          renderReader();
+        };
+        $("next").onclick = () => {
+          index++;
+          renderReader();
+        };
+        render();
+      }
+      document.querySelectorAll("input, select, button").forEach((element) => (element.disabled = true));
+      $("status").textContent = "Loading report data…";
+      startReport()
+        .then(() => {
+          document.querySelectorAll("input, select, button").forEach((element) => (element.disabled = false));
+          document.getElementById("prev").disabled = true;
+        })
+        .catch((error) => {
+          $("status").textContent = `${error.message} Please try again later or open the report data link.`;
+        });
+    </script> </body> </html>
