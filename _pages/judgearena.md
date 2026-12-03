@@ -7,6 +7,8 @@ nav: false
 sitemap: false
 ---
 
+[Interactive leaderboard: rankings and language comparisons]({{ '/judgearena/2026-12-03/leaderboard/' | relative_url }}).
+
 Results from [JudgeArena](https://github.com/OpenEuroLLM/JudgeArena), using Gemma 4 31B IT as judge. Each report compares models on the same saved prompts and reference answers. Full completions, judge responses and missing-judgment counts are available in the readers.
 
 ## 3 December 2026
