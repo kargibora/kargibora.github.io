@@ -17,11 +17,12 @@ sitemap: false
       <div class="downloads">
         <a href="../../">Reports</a><a href="../fluency/">Fluency</a
         ><a
-          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/f8c7a6898d8bb65e336a81dba1e788ae94c11f0f/2026-12-02/concepts/concept-winrates.csv?download=true"
+          id="download-rates"
+          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/505a7203a3b6f52a196166dcc08d4feca216aab4/2026-12-02/concepts/concept-winrates.csv?download=true"
           download
           >Download win rates</a
         ><a
-          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/f8c7a6898d8bb65e336a81dba1e788ae94c11f0f/2026-12-02/concepts/data.json?download=true"
+          href="https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/tree/505a7203a3b6f52a196166dcc08d4feca216aab4/2026-12-02/concepts"
           download
           >Report data</a
         >
@@ -43,7 +44,12 @@ sitemap: false
             <option value="es">Spanish</option>
             <option value="pl">Polish</option>
           </select></label
-        ><label class="select-field" for="model">Inspect model<select id="model"></select></label
+        ><label class="select-field" for="model">Inspect model<select id="model"></select></label>
+        <label class="select-field" for="strength"
+          >Concept matches<select id="strength">
+            <option value="25">Top 25%</option>
+            <option value="50">Top 50%</option>
+          </select></label
         ><label class="select-field" for="minimum"
           >Minimum valid prompts<select id="minimum">
             <option>30</option>
@@ -57,7 +63,9 @@ sitemap: false
         <div class="columns">
           <section class="analysis" aria-label="Concept analysis">
             <h2>Prompt concepts</h2>
-            <p class="subcopy">Strong matches only: top 25% of positive activations per concept. Weakest win-rate gaps first.</p>
+            <p class="subcopy" id="match-description">
+              Strong matches only: top 25% of positive activations per concept. Weakest win-rate gaps first.
+            </p>
             <button id="overall" class="concept-row">All prompts</button
             ><label class="search-label" for="search">Find a concept<input id="search" type="search" placeholder="Name or #ID" /></label>
             <p class="table-label" id="count"></p>
@@ -112,11 +120,7 @@ sitemap: false
           The same 400 prompts and reference answers per language are used for every model. Both answer orders count. Missing judgments are excluded
           and reported. Intervals use 200 session-group bootstrap draws, keeping answer orders together.
         </p>
-        <p>
-          Strong matches use activations at or above each concept’s 75th percentile among positive activations across LMArena-140k. The same filter
-          applies to win rates and examples, which are ordered strongest first. Concepts can overlap, and names are proposed descriptions. Slices
-          require at least 30 prompts with a valid judgment. Reference opponents vary between concept slices; gaps describe these saved comparisons.
-        </p>
+        <p id="selection-method"></p>
         <p id="pending"></p>
         <p id="provenance"></p>
       </details>
@@ -124,7 +128,7 @@ sitemap: false
 
     <script type="module">
       const DATA_BASE =
-        "https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/f8c7a6898d8bb65e336a81dba1e788ae94c11f0f/2026-12-02/concepts";
+        "https://huggingface.co/datasets/kbora/judgearena-evaluation-reports/resolve/505a7203a3b6f52a196166dcc08d4feca216aab4/2026-12-02/concepts";
       const $ = (id) => document.getElementById(id);
       async function readData(file) {
         const response = await fetch(`${DATA_BASE}/${file}`);
@@ -133,6 +137,7 @@ sitemap: false
       }
       async function startReport() {
         const D = await readData("summary.json");
+        const selections = { 25: { records: D.records, prompts: D.prompts, concept_selection: D.concept_selection } };
         let selected = -1,
           index = 0,
           textKey = "",
@@ -175,6 +180,11 @@ sitemap: false
           return button;
         }
         function render() {
+          const strength = $("strength").value;
+          $("match-description").textContent = `Top ${strength}% of positive activations per concept. Weakest win-rate gaps first.`;
+          $("download-rates").href = `${DATA_BASE}/concept-winrates${strength === "50" ? "-top50" : ""}.csv?download=true`;
+          $("selection-method").textContent =
+            `Matches use the per-concept ${100 - Number(strength)}th percentile of positive activations across LMArena-140k. Lower activations are excluded. The same membership defines win rates and examples, which are ordered strongest first. Concepts can overlap, and names are proposed descriptions. Slices require at least 30 prompts with a valid judgment. Reference opponents vary between concept slices.`;
           const lang = $("lang").value,
             model = $("model").value,
             minimum = Number($("minimum").value),
@@ -282,6 +292,22 @@ sitemap: false
               render();
             })
         );
+        $("strength").onchange = async () => {
+          const strength = $("strength").value;
+          $("strength").disabled = true;
+          try {
+            selections[strength] ??= await readData("selection-top50.json");
+            Object.assign(D, selections[strength]);
+            selected = -1;
+            index = 0;
+            render();
+          } catch (error) {
+            $("strength").value = String(Math.round(100 * (1 - D.concept_selection.quantile)));
+            $("status").textContent = error.message;
+          } finally {
+            $("strength").disabled = false;
+          }
+        };
         $("search").oninput = () => {
           index = 0;
           render();
