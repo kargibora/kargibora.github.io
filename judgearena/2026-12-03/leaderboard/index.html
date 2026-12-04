@@ -1940,6 +1940,7 @@ sitemap: false
           if (id === "choices") renderPicker();
           else renderConcepts();
         };
+      window.addEventListener("hashchange", () => location.reload());
       initConceptControls();
       initControls();
     </script>
