@@ -579,6 +579,235 @@ sitemap: false
         max-width: 360px;
         white-space: normal;
       }
+
+      .concept-workspace main {
+        max-width: 1760px;
+        padding-top: 22px;
+      }
+      .concept-workspace main > h1 {
+        font-size: 30px;
+        margin-bottom: 12px;
+      }
+      .concept-workspace main > .intro {
+        display: none;
+      }
+      .concept-workspace .tabs {
+        margin-top: 0;
+        margin-bottom: 14px;
+      }
+      #concepts > .muted {
+        font-size: 13px;
+        margin: 0 0 14px;
+      }
+      #concepts .controls {
+        padding: 12px 14px;
+        gap: 14px;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        margin-bottom: 12px;
+      }
+      #concepts .field,
+      #concepts .field:first-child {
+        min-width: 140px;
+        flex: 0 1 auto;
+        font-size: 12px;
+      }
+      #concepts .field select {
+        min-height: 36px;
+        font-size: 13px;
+        padding: 7px 28px 7px 10px;
+        max-width: 260px;
+      }
+      #concepts .model-picker {
+        margin: 10px 0;
+        padding: 10px 14px;
+      }
+      #concepts > .toolbar {
+        margin: 12px 0 8px;
+      }
+      #concept-count {
+        font-size: 12px;
+        margin: 8px 0;
+      }
+      #concepts .heat-key {
+        margin: 8px 0;
+        font-size: 12px;
+        gap: 12px;
+      }
+      #concept-detail {
+        font-size: 12px;
+        line-height: 1.6;
+        height: 40px;
+        min-height: 40px;
+        overflow: auto;
+        margin: 8px 0;
+        color: var(--muted);
+      }
+      #concept-matrix {
+        max-height: 62vh;
+        min-height: 180px;
+        overflow: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #97b1a1 var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overscroll-behavior: contain;
+      }
+      #concept-matrix .heatmap {
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 0;
+      }
+      #concept-matrix .heatmap thead th {
+        position: sticky;
+        top: 0;
+        background: #f6f8f4;
+        z-index: 2;
+        border-bottom: 1px solid #b9cbbf;
+        padding: 10px 12px;
+        vertical-align: bottom;
+      }
+      #concept-matrix .heatmap th:first-child {
+        position: sticky;
+        left: 0;
+        min-width: 290px;
+        width: 340px;
+        max-width: 340px;
+        text-align: left;
+        background: #fff;
+        border-right: 1px solid var(--line);
+        z-index: 1;
+      }
+      #concept-matrix .heatmap thead th:first-child {
+        z-index: 3;
+        background: #f6f8f4;
+      }
+      #concept-matrix .heatmap th:not(:first-child) {
+        width: 150px;
+        min-width: 150px;
+        max-width: 150px;
+      }
+      #concept-matrix .heatmap tbody th {
+        padding: 6px 12px;
+      }
+      #concept-matrix .heatmap tbody th button {
+        font-size: 12px;
+        line-height: 1.5;
+        white-space: normal;
+        width: 100%;
+        min-height: 40px;
+      }
+      #concept-matrix .heatmap td {
+        padding: 3px;
+        border-bottom: 1px solid #edf1eb;
+      }
+      #concept-matrix .heatmap td button {
+        min-height: 40px;
+        font-size: 13px;
+      }
+      #concept-matrix .heatmap thead button {
+        white-space: normal;
+        line-height: 1.4;
+        font-weight: 650;
+        font-size: 12px;
+        width: 100%;
+        min-height: 40px;
+      }
+      .model-family {
+        display: block;
+        font-size: 10px;
+        font-weight: 400;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      #concept-matrix .heatmap tr.active th {
+        background: #edf4ec;
+      }
+      #concept-matrix .heatmap td.chosen button {
+        outline: 2px solid #20342e;
+        outline-offset: -2px;
+      }
+      .concept-ranking {
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .concept-ranking > summary {
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      @media (max-width: 700px) {
+        .concept-workspace main {
+          padding: 18px 12px 35px;
+        }
+        #concepts .controls {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          padding: 10px 0;
+          gap: 10px;
+        }
+        #concepts .field,
+        #concepts .field:first-child {
+          min-width: 0;
+        }
+        #concepts .field select {
+          max-width: 100%;
+          width: 100%;
+          font-size: 12px;
+        }
+        #concept-matrix {
+          max-height: 62vh;
+        }
+        #concept-matrix .heatmap th:first-child {
+          min-width: 170px;
+          width: 170px;
+          max-width: 170px;
+        }
+        #concept-matrix .heatmap th:not(:first-child) {
+          min-width: 120px;
+          width: 120px;
+          max-width: 120px;
+        }
+        #concept-matrix .heatmap thead th {
+          padding: 8px;
+        }
+        #concepts > .toolbar {
+          gap: 8px;
+        }
+        #concepts > .toolbar button {
+          font-size: 12px;
+          padding: 8px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .concept-workspace main > h1 {
+          font-size: 24px;
+          line-height: 1.25;
+          margin: 0 0 10px;
+        }
+        #concepts > .muted {
+          font-size: 11px;
+          line-height: 1.5;
+          margin-bottom: 8px;
+        }
+        #concepts #concept-search {
+          flex: 1;
+          min-width: 120px;
+          width: auto;
+        }
+        #concept-count {
+          font-size: 11px;
+          line-height: 1.5;
+        }
+        #concepts .field select {
+          min-height: 32px;
+          padding-top: 5px;
+          padding-bottom: 5px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -677,11 +906,7 @@ sitemap: false
         </p>
       </section>
       <section id="concepts" hidden aria-label="Prompt concept win rates">
-        <h2>Win rates by prompt concept</h2>
-        <p class="muted">
-          LMArena-140K · same 400 prompts per language and reference answers for every model · Gemma 4 31B IT. These are wins against the saved
-          reference opponents, not direct matches between the displayed models.
-        </p>
+        <p class="muted">LMArena-140K · 400 prompts per language · Gemma 4 31B IT · win rates against the same saved reference opponents.</p>
         <div class="controls">
           <label class="field"
             >Language<select id="concept-language">
@@ -693,14 +918,14 @@ sitemap: false
             </select></label
           >
           <label class="field"
-            >Concept activations<select id="concept-strength">
-              <option value="75">Top 75% of positive activations</option>
-              <option value="50" selected>Top 50% of positive activations</option>
-              <option value="25">Top 25% of positive activations</option>
+            >Activation strength<select id="concept-strength">
+              <option value="75">Top 75%</option>
+              <option value="50" selected>Top 50%</option>
+              <option value="25">Top 25%</option>
             </select></label
           >
           <label class="field"
-            >Minimum valid prompts<select id="concept-minimum">
+            >Min. valid prompts<select id="concept-minimum">
               <option>30</option>
               <option>50</option>
               <option>100</option>
@@ -711,6 +936,7 @@ sitemap: false
               <option value="spread">Largest model spread</option>
               <option value="name">Concept name</option>
               <option value="weakest">Lowest selected-model win rate</option>
+              <option value="model" disabled>Click a model header to sort</option>
             </select></label
           >
         </div>
@@ -728,30 +954,33 @@ sitemap: false
         </details>
         <div class="toolbar">
           <input id="concept-search" type="search" placeholder="Find a concept…" aria-label="Find a concept" /><span class="spacer"></span
-          ><button id="concept-csv" type="button">Download concept CSV</button><button id="concept-svg" type="button">Download ranking SVG</button>
+          ><button id="concept-csv" type="button">Export CSV</button>
         </div>
         <p id="concept-count" class="muted"></p>
         <div class="heat-key" aria-label="Win rate color scale">
-          <span><i style="background: #e5eaf1"></i>0%</span><span><i style="background: #abc4bd"></i>50%</span
+          <span><i style="background: #e5eaf1"></i>0%</span><span><i style="background: #8db0a6"></i>50%</span
           ><span><i style="background: #34765b"></i>100%</span>
         </div>
-        <div class="table-wrap">
+        <p id="concept-detail" role="status" aria-live="polite">Hover or select a cell for its interval and prompt count.</p>
+        <div class="table-wrap" id="concept-matrix" tabindex="0" aria-label="Concept performance heatmap; scroll to browse models and concepts">
           <table class="heatmap">
             <thead id="concept-head"></thead>
             <tbody id="concept-rows"></tbody>
           </table>
         </div>
-        <p id="concept-detail" role="status" aria-live="polite">Select a concept to rank the chosen models.</p>
-        <h2 id="concept-title" style="margin-top: 28px">All prompts</h2>
-        <div class="toolbar">
-          <span class="spacer"></span
-          ><a href="https://kargibora.github.io/judgearena/2026-12-02/concepts/" target="_blank" rel="noopener">Read saved examples</a>
-        </div>
-        <p class="caption">
-          Points show win rates with 95% session-bootstrap intervals (200 resamples). Both answer orders stay together. Ties count as half a win;
-          missing judgments are excluded. Ranks describe point estimates; overlapping intervals do not establish an ordering.
-        </p>
-        <div id="concept-rank-chart" class="plot-wrap"></div>
+        <details id="concept-ranking" class="concept-ranking">
+          <summary>Rankings and intervals · <span id="concept-title">All prompts</span></summary>
+          <div class="toolbar">
+            <span class="spacer"></span
+            ><a href="https://kargibora.github.io/judgearena/2026-12-02/concepts/" target="_blank" rel="noopener">Read saved examples</a>
+          </div>
+          <p class="caption">
+            Points show win rates with 95% session-bootstrap intervals (200 resamples). Both answer orders stay together. Ties count as half a win;
+            missing judgments are excluded. Ranks describe point estimates; overlapping intervals do not establish an ordering.
+          </p>
+          <button id="concept-svg" type="button">Download ranking SVG</button>
+          <div id="concept-rank-chart" class="plot-wrap"></div>
+        </details>
         <p class="caption">
           Concepts overlap. Activation cutoffs come from positive activations across LMArena-140K; names are proposed descriptions. The heatmap
           requires support for every selected model. Different concepts can contain different opponents, so cross-concept gaps are descriptive. No
@@ -1242,6 +1471,8 @@ sitemap: false
       function render() {
         for (const el of document.querySelectorAll("[data-view]")) el.setAttribute("aria-pressed", String(el.dataset.view === state.view));
         for (const view of ["rankings", "languages", "pairs", "concepts"]) $(view).hidden = view !== state.view;
+        document.body.classList.toggle("concept-workspace", state.view === "concepts");
+        document.querySelector("main > h1").textContent = state.view === "concepts" ? "Prompt concept performance" : "Model comparisons";
         $("method").hidden = state.view === "concepts";
         $("benchmark").closest(".controls").hidden = state.view === "concepts";
         $("language-field").hidden = state.view === "languages" || state.view === "concepts";
@@ -1330,9 +1561,16 @@ sitemap: false
           announce("Copy the address from your browser to share this view.");
         }
       });
-      const conceptState = { selected: -1 };
+      const conceptState = {
+        selected: -1,
+        sortModel: null,
+        ascending: true,
+        model: null,
+      };
       function initConceptControls() {
         const p = new URLSearchParams(location.hash.slice(1));
+        if (models.has(p.get("concept-sort-model"))) conceptState.sortModel = p.get("concept-sort-model");
+        conceptState.ascending = p.get("concept-sort-ascending") !== "false";
         for (const id of ["language", "strength", "minimum", "order"]) {
           const control = $("concept-" + id),
             value = p.get("concept-" + id);
@@ -1378,6 +1616,8 @@ sitemap: false
       }
       function saveConceptState(p) {
         for (const id of ["language", "strength", "minimum", "order"]) p.set("concept-" + id, $("concept-" + id).value);
+        if (conceptState.sortModel) p.set("concept-sort-model", conceptState.sortModel);
+        p.set("concept-sort-ascending", String(conceptState.ascending));
         p.set("concept", conceptState.selected);
         p.set("concept-query", $("concept-search").value);
       }
@@ -1406,15 +1646,16 @@ sitemap: false
       function conceptDescription(r) {
         return `${models.get(r.model).name}: ${number(r.winrate)}% · 95% interval ${number(r.ci_low)}–${number(r.ci_high)}% · ${r.valid_prompts}/${r.n} valid prompts · ${r.num_missing}/${r.num_battles} missing judgments`;
       }
-      function chooseConcept(id) {
+      function chooseConcept(id, model = null) {
         conceptState.selected = id;
+        conceptState.model = model;
         render();
-        $("concept-title").scrollIntoView({
-          block: "start",
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        });
+        const target = model ? $("concept-rows").querySelector("td.chosen button") : $("concept-rows").querySelector("tr.active th button");
+        target?.focus({ preventScroll: true });
       }
       function renderConcepts() {
+        const viewport = $("concept-matrix"),
+          scroll = { top: viewport.scrollTop, left: viewport.scrollLeft };
         const pool = conceptPool(),
           selected = state.selected.filter((m) => pool.some((r) => r.model === m));
         const available = new Set(DATA.concepts.records.map((r) => r.model));
@@ -1422,7 +1663,7 @@ sitemap: false
           "concept-choices",
           DATA.models.filter((m) => available.has(m.id))
         );
-        $("concept-model-summary").textContent = `Choose heatmap models · ${selected.length} with supported results selected`;
+        $("concept-model-summary").textContent = `Models · ${selected.length} selected`;
         const search = $("concept-search").value.trim().toLowerCase();
         const labels = new Map(
           pool
@@ -1439,21 +1680,49 @@ sitemap: false
             rows: selected.map((m) => lookup.get(`${id}|${m}`)),
           }))
           .filter((c) => selected.length && c.rows.every(Boolean));
+        const modelOrder = $("concept-order").querySelector('[value="model"]');
+        modelOrder.disabled = !selected.includes(conceptState.sortModel);
+        modelOrder.textContent = modelOrder.disabled
+          ? "Click a model header to sort"
+          : models.get(conceptState.sortModel).name + " · " + (conceptState.ascending ? "lowest first" : "highest first");
+        if (modelOrder.disabled && $("concept-order").value === "model") $("concept-order").value = "spread";
         const spread = (c) => Math.max(...c.rows.map((r) => r.winrate)) - Math.min(...c.rows.map((r) => r.winrate));
         concepts.sort((a, b) =>
-          $("concept-order").value === "name"
-            ? a.label.localeCompare(b.label)
-            : $("concept-order").value === "weakest"
-              ? Math.min(...a.rows.map((r) => r.winrate)) - Math.min(...b.rows.map((r) => r.winrate))
-              : spread(b) - spread(a)
+          $("concept-order").value === "model"
+            ? (lookup.get(`${a.id}|${conceptState.sortModel}`).winrate - lookup.get(`${b.id}|${conceptState.sortModel}`).winrate) *
+              (conceptState.ascending ? 1 : -1)
+            : $("concept-order").value === "name"
+              ? a.label.localeCompare(b.label)
+              : $("concept-order").value === "weakest"
+                ? Math.min(...a.rows.map((r) => r.winrate)) - Math.min(...b.rows.map((r) => r.winrate))
+                : spread(b) - spread(a)
         );
         if (conceptState.selected !== -1 && !concepts.some((c) => c.id === conceptState.selected)) conceptState.selected = -1;
         const tr = document.createElement("tr");
-        tr.append(cell("Prompt concept"));
+        const corner = document.createElement("th");
+        corner.scope = "col";
+        corner.textContent = "Prompt concept";
+        tr.append(corner);
         for (const m of selected) {
           const th = document.createElement("th");
           th.scope = "col";
-          th.textContent = models.get(m).name;
+          const button = document.createElement("button"),
+            family = document.createElement("span");
+          button.textContent =
+            models.get(m).name + (conceptState.sortModel === m && $("concept-order").value === "model" ? (conceptState.ascending ? " ↑" : " ↓") : "");
+          button.title = "Sort concepts by this model’s win rate";
+          button.onclick = () => {
+            conceptState.ascending = conceptState.sortModel === m && $("concept-order").value === "model" ? !conceptState.ascending : true;
+            conceptState.sortModel = m;
+            $("concept-order").value = "model";
+            render();
+          };
+          if (conceptState.sortModel === m && $("concept-order").value === "model")
+            th.setAttribute("aria-sort", conceptState.ascending ? "ascending" : "descending");
+          family.className = "model-family";
+          family.textContent = models.get(m).group;
+          button.append(family);
+          th.append(button);
           tr.append(th);
         }
         $("concept-head").replaceChildren(tr);
@@ -1486,16 +1755,36 @@ sitemap: false
               t = r.winrate / 100;
             const start = [229, 234, 241],
               end = [52, 118, 91];
-            button.style.background = `rgb(${start.map((v, i) => Math.round(v + (end[i] - v) * t)).join(",")})`;
-            button.style.color = t > 0.66 ? "#ffffff" : "#20342e";
+            const rgb = start.map((v, i) => Math.round(v + (end[i] - v) * t));
+            const linear = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+            const luminance = linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+            button.style.background = `rgb(${rgb.join(",")})`;
+            button.style.color = luminance > 0.179 ? "#000000" : "#ffffff";
             button.style.fontWeight = r.winrate === best ? "750" : "400";
             button.textContent = `${number(r.winrate)}%`;
             const description = `${c.label} · ${conceptDescription(r)}`;
             button.setAttribute("aria-label", description);
             button.title = description;
             button.onfocus = button.onmouseenter = () => ($("concept-detail").textContent = description);
-            button.onclick = () => {
-              chooseConcept(c.id);
+            button.onclick = () => chooseConcept(c.id, r.model);
+            td.classList.toggle("chosen", conceptState.selected === c.id && conceptState.model === r.model);
+            button.onkeydown = (e) => {
+              const moves = {
+                ArrowDown: [1, 0],
+                ArrowUp: [-1, 0],
+                ArrowRight: [0, 1],
+                ArrowLeft: [0, -1],
+              };
+              const move = moves[e.key];
+              if (!move) return;
+              const rows = [...$("concept-rows").rows],
+                rowIndex = rows.indexOf(tr),
+                colIndex = td.cellIndex;
+              const next = rows[rowIndex + move[0]]?.cells[colIndex + move[1]]?.querySelector("button");
+              if (next) {
+                e.preventDefault();
+                next.focus();
+              }
             };
             td.append(button);
             tr.append(td);
@@ -1503,9 +1792,13 @@ sitemap: false
           $("concept-rows").append(tr);
         }
         $("concept-count").textContent =
-          `${concepts.length} supported concepts · ${selected.length} heatmap models · bold = highest selected-model win rate. Click a concept to rank the chosen models.`;
+          `${concepts.length} concepts · ${selected.length} models · bold = best in row · click a model header to sort · scroll to browse`;
         if (!selected.length) $("concept-count").textContent = "Choose at least one model with scored panel judgments.";
         renderConceptRanking(pool);
+        viewport.scrollTop = scroll.top;
+        viewport.scrollLeft = scroll.left;
+        const selectedRow = pool.find((r) => r.concept === conceptState.selected && r.model === conceptState.model);
+        if (selectedRow) $("concept-detail").textContent = selectedRow.label + " · " + conceptDescription(selectedRow);
       }
       function renderConceptRanking(pool) {
         let rows = pool.filter((r) => r.concept === conceptState.selected);
