@@ -1,0 +1,181 @@
+.cafe {
+  --cafe-accent: light-dark(#88431f, #eca980);
+  --cafe-muted: light-dark(#665f59, #c3b9ab);
+}
+
+.cafe-back,
+.cafe-site,
+.cafe figcaption a {
+  color: var(--cafe-accent);
+  text-underline-offset: 0.2em;
+}
+
+.cafe-back {
+  display: inline-block;
+  padding: 0.65rem 0;
+  margin-bottom: 0.8rem;
+}
+
+.cafe-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 33%);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.cafe h1 {
+  font:
+    normal clamp(2.2rem, 4vw, 3rem)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+
+.cafe-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.6rem, 5vw, 3rem);
+  margin: 1.4rem 0;
+}
+
+.cafe-ratings dt,
+.cafe-ratings small,
+.cafe figcaption {
+  color: var(--cafe-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.cafe-ratings dd {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.cafe-review {
+  font:
+    1.13rem/1.6 Georgia,
+    serif;
+}
+
+.cafe-review p:last-child {
+  margin-bottom: 0;
+}
+
+.cafe address {
+  line-height: 1.55;
+  font-style: normal;
+  margin-bottom: 0.5rem;
+}
+
+.cafe-site {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  text-decoration: underline;
+}
+
+#coffee-detail-map {
+  height: 15rem;
+  z-index: 0;
+  border-radius: 0.45rem;
+  border: 1px solid var(--global-divider-color);
+}
+
+.cafe figure {
+  margin: 2rem 0;
+}
+
+.cafe-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.cafe-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.cafe figcaption {
+  margin-top: 0.65rem;
+}
+
+.cafe-single .cafe-photos {
+  display: block;
+}
+
+.cafe-single .cafe-photos img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+@media (min-width: 721px) {
+  .cafe-single {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40%;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .cafe-single .cafe-back,
+  .cafe-single aside {
+    grid-column: 1 / -1;
+  }
+
+  .cafe-single .cafe-back {
+    justify-self: start;
+  }
+
+  .cafe-single .cafe-columns {
+    display: contents;
+  }
+
+  .cafe-single figure {
+    grid-area: 2 / 2;
+    margin: 0;
+  }
+
+  .cafe-single aside {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 2rem;
+    justify-items: start;
+  }
+
+  .cafe-single #coffee-detail-map {
+    grid-area: 1 / 2 / 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .cafe-columns {
+    display: contents;
+  }
+
+  .cafe {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cafe aside {
+    order: 1;
+    margin-top: 1.4rem;
+  }
+
+  .cafe figure {
+    margin: 1.5rem 0 0;
+  }
+
+  .cafe-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cafe-photos a:first-child {
+    grid-column: 1 / -1;
+  }
+}
