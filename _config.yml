@@ -178,6 +178,9 @@ collections:
   coffee:
     output: true
     permalink: /coffee/:name/
+  brews:
+    output: true
+    permalink: /coffee/journal/:name/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -269,8 +272,13 @@ plugins:
   - al_comments
   - al_newsletter
 
-# Sitemap settings
+# Collection and sitemap defaults
 defaults:
+  - scope:
+      path: ""
+      type: brews
+    values:
+      layout: brew
   - scope:
       path: "assets"
     values:

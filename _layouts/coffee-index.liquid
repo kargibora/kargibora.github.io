@@ -1,0 +1,21 @@
+---
+layout: page
+---
+<link rel="stylesheet" href="{{ '/assets/css/coffee-journal.css' | relative_url }}">
+<nav class="coffee-tabs" aria-label="Coffee">
+  <a
+    href="{{ '/coffee/' | relative_url }}"
+    {% if page.url == '/coffee/' %}
+      aria-current="page"
+    {% endif %}
+    >Journal</a
+  >
+  <a
+    href="{{ '/coffee/cafes/' | relative_url }}"
+    {% if page.url == '/coffee/cafes/' %}
+      aria-current="page"
+    {% endif %}
+    >Cafés</a
+  >
+</nav>
+{{ content }}

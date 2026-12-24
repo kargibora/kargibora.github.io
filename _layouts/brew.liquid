@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/coffee-journal.css' | relative_url }}">
+<article class="brew-page">
+  <a class="brew-back" href="{{ '/coffee/' | relative_url }}">← Coffee journal</a>
+  <header class="brew-lead">
+    {% if page.package_image %}
+      <img src="{{ page.package_image | relative_url }}" alt="{{ page.roaster | escape }} · {{ page.title | escape }}">
+    {% endif %}
+    <div>
+      <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+      <h1>{{ page.title | escape }}</h1>
+      <p>
+        {{ page.roaster | escape -}}
+        {%- if page.process %} · {{ page.process | escape }}{% endif %}
+      </p>
+      {% if page.rating or page.verdict %}
+        <p class="brew-enjoyment">
+          {% if page.rating -%}
+            <span aria-label="Enjoyment {{ page.rating }} out of 5">{{ page.rating }} / 5</span>
+          {%- endif %}
+          {{ page.verdict | escape }}
+        </p>
+      {% endif %}
+    </div>
+  </header>
+  <div class="brew-notes">{{ content }}</div>
+  {% if page.details %}
+    <dl class="brew-details">
+      {% for item in page.details %}
+        <div>
+          <dt>{{ item[0] | escape }}</dt>
+          <dd>{{ item[1] | escape }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  {% endif %}
+  {% if page.previous %}
+    <a class="brew-older" href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }} →</a>
+  {% endif %}
+</article>
