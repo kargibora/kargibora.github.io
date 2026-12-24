@@ -18,7 +18,7 @@
   .coffee-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; margin: 1.2rem 0; }
   .coffee-gallery img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
   .coffee-back { display: inline-block; margin-top: 2rem; font-weight: 600; }
-</style> <p class="coffee-detail-meta"> Tübingen, Germany · Jakobsgasse 4, 72070 Tübingen · <a href="https://www.suedhang.org/en/feed_en/" target="_blank" rel="noopener">website ↗</a> </p> <div class="coffee-detail-ratings"> <div class="row"> <span class="aspect">coffee</span> <span class="coffee-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> <span class="val">4.5</span> </div> <div class="row"> <span class="aspect">vibe</span> <span class="coffee-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> <span class="val">4.5</span> </div> <div class="row"> <span class="aspect">price</span> <span class="coffee-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span> <span class="val">4.0</span> </div> </div> <div class="coffee-tags"> <span class="coffee-tag">specialty</span><span class="coffee-tag">roastery</span> </div> <div id="coffee-detail-map"></div> <p>Tucked into Tübingen’s old town, Südhang was the <strong>first coffee shop I went to in Tübingen</strong> — so it holds a special place for me. The one small downside is that the space is relatively compact, but the vibe and the coffee more than make up for it.</p> <p>I regularly buy their beans for my pour-over at home, too, and they never disappoint. Lucky to have such an amazing roastery in Tübingen!</p> <a class="coffee-back" href="/coffee/">← all coffee</a> <script>
+</style> <p class="coffee-detail-meta"> Tübingen, Germany · Jakobsgasse 4, 72070 Tübingen · <a href="https://www.suedhang.org/en/feed_en/" target="_blank" rel="noopener">website ↗</a> </p> <div class="coffee-detail-ratings"> <div class="row"> <span class="aspect">coffee</span> <span class="coffee-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> <span class="val">4.5</span> </div> <div class="row"> <span class="aspect">vibe</span> <span class="coffee-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span> <span class="val">4.5</span> </div> <div class="row"> <span class="aspect">price</span> <span class="coffee-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></span> <span class="val">4.0</span> </div> </div> <div class="coffee-tags"> <span class="coffee-tag">specialty</span><span class="coffee-tag">roastery</span> </div> <div id="coffee-detail-map"></div> <p>Tucked into Tübingen’s old town, Südhang was the <strong>first coffee shop I went to in Tübingen</strong> — so it holds a special place for me. The one small downside is that the space is relatively compact, but the vibe and the coffee more than make up for it.</p> <p>I regularly buy their beans for my pour-over at home, too, and they never disappoint. Lucky to have such an amazing roastery in Tübingen!</p> <a class="coffee-back" href="/coffee/cafes/">← All cafés</a> <script>
   document.addEventListener("DOMContentLoaded", function () {
     if (typeof L === "undefined" || !document.getElementById("coffee-detail-map")) return;
     const lat = 48.5206, lng = 9.0537;
@@ -63,7 +63,7 @@ ninja.data = [{
           },
         },{id: "nav-coffee",
           title: "coffee",
-          description: "A running log of the coffee places I&#39;ve been to — I like coffee in just about every form.",
+          description: "I usually brew with a V60. Here’s what I’ve been drinking.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/coffee/";
@@ -79,7 +79,12 @@ ninja.data = [{
             window.location.href = "/blog/2026/welcome/";
           
         },
-      },{id: "coffee-die-apoteka",
+      },{id: "brews-shantawene-ethiopia",
+          title: 'Shantawene, Ethiopia',
+          description: "",
+          section: "Brews",handler: () => {
+              window.location.href = "/coffee/journal/la-cabra-shantawene/";
+            },},{id: "coffee-die-apoteka",
           title: 'Die Apoteka',
           description: "",
           section: "Coffee",handler: () => {

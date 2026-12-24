@@ -1,0 +1,203 @@
+.coffee-tabs,
+.brew-list,
+.brew-page {
+  --coffee-accent: light-dark(#88431f, #eca980);
+  --coffee-muted: light-dark(#665f59, #c3b9ab);
+  --coffee-rule: 1px solid var(--global-divider-color);
+}
+
+.coffee-tabs {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: var(--coffee-rule);
+}
+
+.coffee-tabs a {
+  padding: 0.65rem 0;
+  color: var(--coffee-muted);
+  font-weight: 500;
+}
+
+.coffee-tabs [aria-current] {
+  color: var(--coffee-accent);
+  border-bottom: 2px solid currentColor;
+}
+
+.brew-list .brew-link,
+.brew-lead {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: 1.5rem 0;
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.brew-link + .brew-link {
+  border-top: var(--coffee-rule);
+}
+
+.brew-link img {
+  width: clamp(5rem, 16vw, 8rem);
+}
+
+.brew-link img,
+.brew-lead img {
+  flex: none;
+  height: auto;
+  object-fit: contain;
+}
+
+.brew-summary {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.brew-summary,
+.brew-lead p,
+.brew-page time,
+.brew-details dt {
+  color: var(--coffee-muted);
+  font-size: 0.95rem;
+}
+
+.brew-summary time,
+.brew-lead time {
+  font-size: 0.85rem;
+}
+
+.brew-summary strong,
+.brew-lead h1 {
+  font:
+    normal clamp(1.45rem, 3vw, 1.95rem) / 1.15 Georgia,
+    serif;
+  letter-spacing: -0.025em;
+  color: var(--global-text-color);
+}
+
+.brew-excerpt {
+  margin-top: 0.2rem;
+  color: var(--global-text-color);
+}
+
+.brew-end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--coffee-accent);
+}
+
+.brew-end {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 1.35rem;
+}
+
+.brew-link:hover strong,
+.brew-link:focus-visible strong,
+.coffee-tabs a:hover,
+.brew-page a {
+  color: var(--coffee-accent);
+  text-underline-offset: 0.2em;
+  text-decoration: underline;
+}
+
+.brew-page {
+  max-width: 42rem;
+  margin: auto;
+}
+
+.brew-page .brew-back {
+  display: inline-block;
+  padding: 0.7rem 0;
+  text-decoration: none;
+}
+
+.brew-lead img {
+  width: 30%;
+  margin-top: -6%;
+}
+
+.brew-lead h1 {
+  font-size: clamp(1.7rem, 4vw, 2.65rem);
+  margin: 0.35rem 0;
+}
+
+.brew-lead p {
+  margin: 0;
+}
+
+.brew-notes {
+  font:
+    1.15rem/1.6 Georgia,
+    serif;
+}
+
+.brew-notes blockquote {
+  padding: 0;
+  border: 0;
+  margin: 0 0 0.4rem;
+  color: inherit;
+  background: none;
+}
+
+.brew-notes blockquote p {
+  margin: 0;
+}
+
+.brew-notes blockquote p::before {
+  content: "“";
+}
+
+.brew-notes blockquote p::after {
+  content: "”";
+}
+
+.brew-notes blockquote + p {
+  font:
+    0.95rem/1.5 system-ui,
+    sans-serif;
+}
+
+.brew-details {
+  margin: 1.8rem 0 1rem;
+}
+
+.brew-details div {
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 1rem;
+  border-top: var(--coffee-rule);
+  padding: 0.7rem 0;
+}
+
+.brew-details dt,
+.brew-details dd {
+  margin: 0;
+  font-weight: 400;
+}
+
+@media (max-width: 540px) {
+  .brew-list .brew-link {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.85rem;
+  }
+
+  .brew-link img {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .brew-end {
+    grid-column: 2;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .brew-end span:last-child {
+    margin-left: auto;
+  }
+}
