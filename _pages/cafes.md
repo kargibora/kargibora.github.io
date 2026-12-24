@@ -2,7 +2,7 @@
 layout: coffee-index
 permalink: /coffee/cafes/
 title: cafés
-description: Cafés I’ve visited and how I rated the coffee, atmosphere, and value for money.
+description: My notes and ratings from cafés I’ve visited.
 ---
 
 <link rel="stylesheet" href="{{ '/assets/leaflet/leaflet.css' | relative_url }}" />
@@ -47,9 +47,9 @@ description: Cafés I’ve visited and how I rated the coffee, atmosphere, and v
         </header>
         {% if c.tags %}<div class="coffee-tags">{% for t in c.tags %}<span class="coffee-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
         <div class="coffee-ratings">
-          {% assign aspects = "coffee,vibe,price" | split: "," %}
-          {% for a in aspects %}
-          {% assign r = c.ratings[a] %}
+          {% for rating in c.ratings %}
+          {% assign a = rating[0] %}
+          {% assign r = rating[1] %}
           {% assign full = r | floor %}
           {% assign rem = r | minus: full %}
           {% assign used = full %}
@@ -106,7 +106,7 @@ description: Cafés I’ve visited and how I rated the coffee, atmosphere, and v
 <script>
   const coffees = [
   {% for c in coffee_all %}
-    { slug: {{ c.title | slugify | jsonify }}, name: {{ c.title | jsonify }}, city: {{ c.city | jsonify }}, citySlug: {{ c.city | slugify | jsonify }}, region: {{ c.country | slugify | jsonify }}, lat: {{ c.lat }}, lng: {{ c.lng }}, coffee: {{ c.ratings.coffee }}, vibe: {{ c.ratings.vibe }}, price: {{ c.ratings.price }}, url: {{ c.url | relative_url | jsonify }} },
+    { slug: {{ c.title | slugify | jsonify }}, name: {{ c.title | jsonify }}, city: {{ c.city | jsonify }}, citySlug: {{ c.city | slugify | jsonify }}, region: {{ c.country | slugify | jsonify }}, lat: {{ c.lat }}, lng: {{ c.lng }}, ratings: {{ c.ratings | jsonify }}, url: {{ c.url | relative_url | jsonify }} },
   {% endfor %}
   ];
 
@@ -121,11 +121,19 @@ description: Cafés I’ve visited and how I rated the coffee, atmosphere, and v
     const markerBySlug = {};
     const cityMarkers = {};
     coffees.forEach(function (p) {
-      const avg = ((p.coffee + p.vibe + p.price) / 3).toFixed(1);
       const m = L.marker([p.lat, p.lng]);
+      const popup = document.createElement("div");
       const strong = document.createElement("strong");
       strong.textContent = p.name;
-      m.bindPopup(strong.outerHTML + "<br>" + p.city + "<br>☕ " + avg + " / 5 · <a href='" + p.url + "'>review →</a>");
+      popup.append(strong, document.createElement("br"), p.city);
+      for (const [label, value] of Object.entries(p.ratings)) {
+        popup.append(document.createElement("br"), label[0].toUpperCase() + label.slice(1) + " " + value.toFixed(1) + " / 5");
+      }
+      const review = document.createElement("a");
+      review.href = p.url;
+      review.textContent = "read review →";
+      popup.append(document.createElement("br"), review);
+      m.bindPopup(popup);
       m.addTo(map);
       markerBySlug[p.slug] = m;
       (cityMarkers[p.citySlug] = cityMarkers[p.citySlug] || []).push(m);

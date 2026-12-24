@@ -7,17 +7,25 @@ address: Friedrich-Miescher-Straße 4, 72076 Tübingen
 lat: 48.53830812060988
 lng: 9.057572413494208
 ratings:
-  coffee: 5.0
-  vibe: 5.0
-  price: 4.5
+  coffee: 4.5
+  location: 4.0
+  vibe: 4.5
+  price: 3.0
 tags: [specialty, vegan, brunch]
 website: https://dieapoteka.de/
-summary: Top marks across the board — a standout specialty spot.
-# Add your own photos under assets/img/coffee/ and list them here:
-# images:
-#   - assets/img/coffee/apoteka-1.jpg
+summary: I’d go for the coffee and the seasonal brunch. If the weather’s good, sit outside for the view.
+images:
+  - src: /assets/img/coffee/apoteka-counter.png
+    alt: Two grinders on the wooden counter in front of Apoteka’s green tiled wall
+  - src: /assets/img/coffee/apoteka-dog.png
+    alt: A black dog sitting by the counter in the sunlit café
+  - src: /assets/img/coffee/apoteka-la-cabra.png
+    alt: Boxes of La Cabra coffee on a shelf at Apoteka
+photo_credit: Die Apoteka
 ---
 
-Apoteka is conveniently located near the Tübingen AI Center and the ELLIS Institute. It is one of those coffee shops you're unlikely to find in other cities: the vegan & plants concept, the amazing view over the mountains, and the genuinely knowledgeable owners and baristas all add up to a wonderful experience.
+Apoteka usually serves a light, floral roast from La Cabra. For espresso, you can also ask for beans with a more chocolatey flavour.
 
-Their products are top-notch, and the brunch is incredible — the best vegan food I have ever had. It's the perfect place for a warm or cold coffee or matcha alongside some very unique desserts. I can't recommend it enough :)
+The owners are kind, know a lot about coffee, and are always trying something new behind the bar. I love their vegan brunch, too. The menu changes with the seasons.
+
+Apoteka is outside Tübingen’s city centre and easy to reach. If the weather’s good, grab a table outside for the view of the mountains. It’s on the expensive side, but I’d still recommend a visit.

@@ -1,62 +1,70 @@
 ---
-layout: page
+layout: default
 ---
-
-<link rel="stylesheet" href="{{ '/assets/leaflet/leaflet.css' | relative_url }}" />
+<link rel="stylesheet" href="{{ '/assets/leaflet/leaflet.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/cafe.css' | relative_url }}">
 <script src="{{ '/assets/leaflet/leaflet.js' | relative_url }}"></script>
 
-<style>
-  .coffee-detail-meta { color: var(--global-text-color-light, #828282); font-size: .9rem; margin-bottom: 1rem; }
-  .coffee-stars { color: var(--global-theme-color, #b509ac); font-size: .95rem; letter-spacing: 2px; white-space: nowrap; }
-  .coffee-stars .fa-regular { color: var(--global-divider-color, #c8c8c8); }
-  .coffee-detail-ratings { display: flex; flex-direction: column; gap: .45rem; margin: 1rem 0 1.4rem; max-width: 340px; }
-  .coffee-detail-ratings .row { display: grid; grid-template-columns: 4rem 1fr auto; align-items: center; gap: .7rem; }
-  .coffee-detail-ratings .aspect { font-size: .85rem; text-transform: capitalize; color: var(--global-text-color-light, #828282); }
-  .coffee-detail-ratings .val { font-size: .8rem; color: var(--global-text-color-light, #828282); }
-  .coffee-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 1.2rem; }
-  .coffee-tag { font-size: .74rem; padding: .14rem .6rem; border-radius: 999px; border: 1px solid var(--global-divider-color, #e5e5e5); color: var(--global-text-color-light, #828282); text-transform: lowercase; }
-  #coffee-detail-map { height: 320px; width: 100%; border-radius: 10px; border: 1px solid var(--global-divider-color, #e5e5e5); margin: 0 0 1.5rem; z-index: 0; }
-  .coffee-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .8rem; margin: 1.2rem 0; }
-  .coffee-gallery img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
-  .coffee-back { display: inline-block; margin-top: 2rem; font-weight: 600; }
-</style>
+<article class="cafe{% if page.images.size == 1 %} cafe-single{% endif %}">
+  <a class="cafe-back" href="{{ '/coffee/cafes/' | relative_url }}">← All cafés</a>
+  <div class="cafe-columns">
+    <div>
+      <h1>{{ page.title | escape }}</h1>
+      <dl class="cafe-ratings">
+        {% for rating in page.ratings %}
+          <div>
+            <dt>{{ rating[0] | capitalize }}</dt>
+            <dd>
+              {{ rating[1] }}
+              <small>/ 5</small>
+            </dd>
+          </div>
+        {% endfor %}
+      </dl>
+      <div class="cafe-review">{{ content }}</div>
+    </div>
 
-<p class="coffee-detail-meta">
-  {{ page.city }}{% if page.country %}, {{ page.country }}{% endif %}{% if page.address %} · {{ page.address }}{% endif %}{% if page.website %} · <a href="{{ page.website }}" target="_blank" rel="noopener">website ↗</a>{% endif %}
-</p>
-
-<div class="coffee-detail-ratings">
-  {% assign aspects = "coffee,vibe,price" | split: "," %}
-  {% for a in aspects %}
-  {% assign r = page.ratings[a] %}
-  {% assign full = r | floor %}
-  {% assign rem = r | minus: full %}
-  {% assign used = full %}
-  <div class="row">
-    <span class="aspect">{{ a }}</span>
-    <span class="coffee-stars">{% if full > 0 %}{% for i in (1..full) %}<i class="fa-solid fa-star"></i>{% endfor %}{% endif %}{% if rem >= 0.5 %}<i class="fa-solid fa-star-half-stroke"></i>{% assign used = full | plus: 1 %}{% endif %}{% assign blanks = 5 | minus: used %}{% if blanks > 0 %}{% for i in (1..blanks) %}<i class="fa-regular fa-star"></i>{% endfor %}{% endif %}</span>
-    <span class="val">{{ r }}</span>
+    <aside aria-label="Location and website">
+      <address>
+        {% if page.address %}
+          {{ page.address | escape | replace: ', ', '<br>' }}
+        {% else %}
+          {{ page.city | escape }}
+        {% endif %}
+        {% if page.country -%}
+          <br>
+          {{ page.country | escape -}}
+        {%- endif %}
+      </address>
+      {% if page.website %}
+        <a class="cafe-site" href="{{ page.website | escape }}" target="_blank" rel="noopener">
+          {{ page.website | split: '/' | slice: 2 | first | remove_first: 'www.' }}
+          <span aria-hidden="true">↗</span>
+        </a>
+      {% endif %}
+      <div id="coffee-detail-map" role="region" aria-label="Map of {{ page.title | escape }}"></div>
+    </aside>
   </div>
-  {% endfor %}
-</div>
 
-{% if page.tags %}
-<div class="coffee-tags">
-  {% for t in page.tags %}<span class="coffee-tag">{{ t }}</span>{% endfor %}
-</div>
-{% endif %}
-
-<div id="coffee-detail-map"></div>
-
-{% if page.images %}
-<div class="coffee-gallery">
-  {% for img in page.images %}<img src="{{ img | relative_url }}" alt="{{ page.title }}" loading="lazy" />{% endfor %}
-</div>
-{% endif %}
-
-{{ content }}
-
-<a class="coffee-back" href="{{ '/coffee/cafes/' | relative_url }}">← All cafés</a>
+  {% if page.images %}
+    <figure>
+      <div class="cafe-photos">
+        {% for photo in page.images %}
+          {% assign path = photo.src | default: photo | relative_url %}
+          <a href="{{ path }}">
+            <img src="{{ path }}" alt="{{ photo.alt | default: page.title | escape }}" loading="lazy">
+          </a>
+        {% endfor %}
+      </div>
+      {% if page.photo_credit %}
+        <figcaption>
+          {% if page.images.size == 1 %}Photo{% else %}Photos{% endif %} from
+          <a href="{{ page.website | escape }}">{{ page.photo_credit | escape }}</a>
+        </figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+</article>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -67,6 +75,6 @@ layout: page
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
-    L.marker([lat, lng]).addTo(map).bindPopup({{ page.title | jsonify }}).openPopup();
+    L.marker([lat, lng]).addTo(map).bindPopup({{ page.title | jsonify }});
   });
 </script>

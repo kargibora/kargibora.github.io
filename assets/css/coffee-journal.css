@@ -23,6 +23,123 @@
   border-bottom: 2px solid currentColor;
 }
 
+.brew-list [hidden] {
+  display: none !important;
+}
+
+.brew-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  border-bottom: var(--coffee-rule);
+}
+
+.brew-filters label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--coffee-muted);
+}
+
+.brew-filters select {
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 0.35rem;
+  padding: 0 0.6rem;
+  height: 2.75rem;
+  min-width: 9.5rem;
+  font:
+    1rem system-ui,
+    sans-serif;
+}
+
+.brew-filters button {
+  min-height: 2.75rem;
+  background: none;
+  color: var(--coffee-accent);
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.brew-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--coffee-muted);
+}
+
+.brew-status:not(:empty) {
+  padding-top: 1rem;
+}
+
+.brew-summary .brew-tags {
+  margin-top: 0.45rem;
+}
+
+.brew-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.brew-tag {
+  --tag-color: var(--coffee-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  background-color: color-mix(in srgb, var(--tag-color) 12%, transparent);
+  border-radius: 1rem;
+  color: var(--tag-color);
+  font-size: 0.85rem;
+}
+
+.brew-tag svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.brew-tag[data-note="Blackberry"] {
+  --tag-color: light-dark(#653a85, #cfaff1);
+}
+
+.brew-tag[data-note="Cherry"] {
+  --tag-color: light-dark(#a02543, #ff9aab);
+}
+
+.brew-tag[data-family="Sweet"] {
+  --tag-color: light-dark(#865114, #f1bf79);
+}
+
+.brew-roast {
+  white-space: nowrap;
+}
+
+.brew-roast::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.35em;
+  background: #9f6138;
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 50%;
+}
+
+.brew-roast[data-roast="light"]::before {
+  background: #e3ae63;
+}
+
+.brew-roast[data-roast="dark"]::before {
+  background: #533122;
+}
+
 .brew-list .brew-link,
 .brew-lead {
   display: flex;
@@ -58,7 +175,7 @@
 .brew-summary,
 .brew-lead p,
 .brew-page time,
-.brew-details dt {
+.brew-details th {
   color: var(--coffee-muted);
   font-size: 0.95rem;
 }
@@ -140,57 +257,128 @@
   font-size: 1.2rem;
 }
 
+.brew-description,
 .brew-notes {
   font:
     1.15rem/1.6 Georgia,
     serif;
 }
 
-.brew-notes blockquote {
-  padding: 0;
-  border: 0;
-  margin: 0 0 0.4rem;
-  color: inherit;
-  background: none;
-}
-
-.brew-notes blockquote p {
-  margin: 0;
-}
-
-.brew-notes blockquote p::before {
-  content: "“";
-}
-
-.brew-notes blockquote p::after {
-  content: "”";
-}
-
-.brew-notes blockquote + p {
-  font:
-    0.95rem/1.5 system-ui,
-    sans-serif;
-}
-
 .brew-details {
-  margin: 1.8rem 0 1rem;
+  width: 100%;
+  margin: 1.5rem 0 0;
+  border-collapse: collapse;
 }
 
-.brew-details div {
-  display: grid;
-  grid-template-columns: 28% 1fr;
-  gap: 1rem;
+.brew-details th,
+.brew-details td {
   border-top: var(--coffee-rule);
-  padding: 0.7rem 0;
+  padding: 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
 }
 
-.brew-details dt,
-.brew-details dd {
-  margin: 0;
+.brew-details th {
+  width: 30%;
+  padding-right: 1rem;
   font-weight: 400;
 }
 
+.brew-notes {
+  border-top: var(--coffee-rule);
+  padding-top: 1.5rem;
+}
+
+.brew-recipe {
+  width: 100%;
+  margin: 1.8rem 0 2rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.brew-recipe caption {
+  caption-side: top;
+  padding: 0 0 0.9rem;
+  color: var(--global-text-color);
+  text-align: left;
+}
+
+.brew-recipe caption strong {
+  font:
+    normal 1.35rem Georgia,
+    serif;
+}
+
+.brew-recipe caption span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  color: var(--coffee-muted);
+}
+
+.brew-recipe th,
+.brew-recipe td {
+  border-top: var(--coffee-rule);
+  padding: 0.55rem 0;
+  text-align: inherit;
+}
+
+.brew-recipe th:first-child {
+  width: 30%;
+  text-align: left;
+  color: var(--coffee-muted);
+  font-weight: 400;
+}
+
+.brew-recipe thead th:not(:first-child) {
+  font-weight: 500;
+  color: var(--coffee-accent);
+}
+
+.brew-pours h2 {
+  margin-bottom: 0.9rem;
+  font:
+    normal 1.25rem/1.35 Georgia,
+    serif;
+}
+
+.brew-pours ol {
+  list-style: none;
+  padding: 0;
+}
+
+.brew-pours li {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 30%) 1fr;
+  padding: 0.6rem 0;
+  border-top: var(--coffee-rule);
+}
+
+.brew-pours li span:first-child {
+  color: var(--coffee-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 @media (max-width: 540px) {
+  .brew-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brew-filters label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .brew-filters select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .brew-filters button {
+    justify-self: start;
+  }
+
   .brew-list .brew-link {
     display: grid;
     grid-template-columns: auto 1fr;

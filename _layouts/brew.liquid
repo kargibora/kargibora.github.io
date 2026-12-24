@@ -12,29 +12,110 @@ layout: default
       <time datetime="{{ page.date | date: '%F' }}">{{ page.date | date: '%-d %B %Y' }}</time>
       <h1>{{ page.title | escape }}</h1>
       <p>
-        {{ page.roaster | escape -}}
-        {%- if page.process %} · {{ page.process | escape }}{% endif %}
+        {% if page.roaster_url %}
+          <a href="{{ page.roaster_url | escape }}">{{ page.roaster | escape }}</a>
+        {% else %}
+          {{ page.roaster | escape }}
+        {% endif %}
       </p>
       {% if page.rating or page.verdict %}
         <p class="brew-enjoyment">
           {% if page.rating -%}
-            <span aria-label="Enjoyment {{ page.rating }} out of 5">{{ page.rating }} / 5</span>
+            <span>Enjoyment {{ page.rating }} / 5</span>
           {%- endif %}
           {{ page.verdict | escape }}
         </p>
       {% endif %}
     </div>
   </header>
-  <div class="brew-notes">{{ content }}</div>
-  {% if page.details %}
-    <dl class="brew-details">
-      {% for item in page.details %}
-        <div>
-          <dt>{{ item[0] | escape }}</dt>
-          <dd>{{ item[1] | escape }}</dd>
-        </div>
-      {% endfor %}
-    </dl>
+  {% if page.description %}
+    <p class="brew-description">{{ page.description | escape }}</p>
+  {% endif %}
+  {% if page.details or page.notes or page.roast or page.process %}
+    <table class="brew-details" aria-label="Coffee details">
+      <tbody>
+        {% if page.notes %}
+          <tr>
+            <th scope="row">Tasting notes</th>
+            <td>{% include brew-tags.liquid notes=page.notes %}</td>
+          </tr>
+        {% endif %}
+        {% if page.roast %}
+          <tr>
+            <th scope="row">Roast</th>
+            <td>
+              <span class="brew-roast" data-roast="{{ page.roast | slugify }}">{{ page.roast | escape }}</span>
+            </td>
+          </tr>
+        {% endif %}
+        {% if page.process %}
+          <tr>
+            <th scope="row">Process</th>
+            <td>{{ page.process | escape }}</td>
+          </tr>
+        {% endif %}
+        {% for item in page.details %}
+          <tr>
+            <th scope="row">{{ item[0] | escape }}</th>
+            <td>{{ item[1] | escape }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+  {% assign impressions = content | strip %}
+  {% if impressions != empty %}
+    <div class="brew-notes">{{ content }}</div>
+  {% endif %}
+  {% if page.recipe %}
+    {% assign recipe = page.recipe %}
+    <table class="brew-recipe">
+      <caption>
+        <strong>{{ recipe.method | escape }} recipe</strong>
+        <span>{{ recipe.grinder | escape }} · {{ recipe.dose }} g coffee</span>
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Grind</th>
+          {% for brew in recipe.brews %}
+            <th scope="col">{{ brew.grind | escape }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Water</th>
+          {% for brew in recipe.brews %}
+            <td>{{ brew.water }} g</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <th scope="row">Ratio</th>
+          {% for brew in recipe.brews %}
+            {% assign ratio = brew.water | times: 1.0 | divided_by: recipe.dose | round: 2 %}
+            {% assign whole = ratio | floor %}
+            <td>
+              1:{% if ratio == whole %}{{ whole }}{% else %}{{ ratio }}{% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      </tbody>
+    </table>
+    {% for brew in recipe.brews %}
+      {% if brew.suggested_pours %}
+        <section class="brew-pours">
+          <h2>Suggested pour schedule · {{ brew.grind | escape }}</h2>
+          <ol>
+            {% for pour in brew.suggested_pours %}
+              <li>
+                <span>{{ pour.time | escape }}</span>
+                <span>{{ pour.step | escape }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        </section>
+      {% endif %}
+    {% endfor %}
   {% endif %}
   {% if page.previous %}
     <a class="brew-older" href="{{ page.previous.url | relative_url }}">{{ page.previous.title | escape }} →</a>

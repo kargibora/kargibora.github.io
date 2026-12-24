@@ -8,17 +8,17 @@ address: Jakobsgasse 4, 72070 Tübingen
 lat: 48.5206
 lng: 9.0537
 ratings:
-  coffee: 4.5
-  vibe: 4.5
-  price: 4.0
+  coffee: 4.0
+  location: 4.5
+  vibe: 4.0
+  price: 3.0
 tags: [specialty, roastery]
 website: https://www.suedhang.org/en/feed_en/
-summary: My first coffee shop in Tübingen — excellent beans and a wonderfully convenient spot.
-# Add your own photos under assets/img/coffee/ and list them here:
-# images:
-#   - assets/img/coffee/suedhang-1.jpg
+summary: The first café I visited in Tübingen. They roast their own beans nearby.
 ---
 
-Tucked into Tübingen's old town, Südhang was the **first coffee shop I went to in Tübingen** — so it holds a special place for me. The one small downside is that the space is relatively compact, but the vibe and the coffee more than make up for it.
+Südhang was the first café I went to in Tübingen. It’s a small speciality coffee shop right in the centre of the old town, a part of the city I love.
 
-I regularly buy their beans for my pour-over at home, too, and they never disappoint. Lucky to have such an amazing roastery in Tübingen!
+They roast their own beans near the café.
+
+Just down the street at Jakobsgasse 7, they run a [barista course](https://www.suedhang.org/en/product/barista-course/) where you can learn to steam milk and pour latte art.
